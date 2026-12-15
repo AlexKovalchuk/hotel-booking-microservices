@@ -41,6 +41,7 @@ public class SearchController : ControllerBase
         {
             return BadRequest("Min Rating must be between 1 and 5");
         }
+        // TODO: refactor these IF blocks, maybe use middleware?
 
         try
         {
@@ -55,5 +56,6 @@ public class SearchController : ControllerBase
             }
             throw;
         }
+        // refactor this try-catch block to have prettier code, maybe create an additional method.
     }
 }
