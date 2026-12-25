@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Booking.Application.Abstractions;
 using Booking.Infrastructure.Repositories;
 using Booking.Infrastructure.Clients;
+using Booking.Application.Handlers;
 
 namespace Booking.Infrastructure;
 
@@ -34,6 +35,8 @@ public static class DependencyInjection
             httpClient.BaseAddress = new Uri(hotelsBaseUrl);
             httpClient.Timeout = TimeSpan.FromSeconds(10);
         });
+        
+        services.AddScoped<CreateDraftBookingHandler>();
 
         return services;
     }
